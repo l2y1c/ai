@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>糊塗塌克的百變造型小窩</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="phone-frame">
+    <!-- 共用舞台（主畫面與換裝頁面共用，確保穿搭即時同步） -->
+    <div class="stage-container" id="stageContainer">
+      <div class="layer layer-bg" id="layerBg"></div>
+      <img class="layer layer-character" id="layerCharacter" src="主角/WOOD.png" alt="糊塗塌克" />
+      <!-- 動態圖層：多件配件與多張貼紙 -->
+      <div class="layer layer-items" id="layerItems"></div>
+    </div>
+
+    <!-- 頁面 1：主畫面 -->
+    <section class="page page-home active" id="pageHome">
+      <div class="home-left-nav">
+        <button class="icon-nav-btn" id="btnGoDressup" title="換裝">
+          <img src="頁面切換按鍵/換裝.png" alt="換裝" />
+          <span>換裝</span>
+        </button>
+        <button class="icon-nav-btn" id="btnGoMerge" title="玩遊戲">
+          <img src="頁面切換按鍵/遊戲.png" alt="玩遊戲" />
+          <span>玩遊戲</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 頁面 2：換裝頁面 -->
+    <section class="page page-dressup" id="pageDressup">
+      <div class="subpage-topbar">
+        <button class="pill-btn" id="btnBackFromDressup">← 回主畫面</button>
+        <div class="topbar-right">
+          <span class="pill-btn" id="dressupCoinsText">🪙 0</span>
+          <button class="pill-btn" id="btnResetAdjust" title="重設配件位置與大小">↺ 重設</button>
+        </div>
+      </div>
+
+      <!-- 提示燈泡與電腦版輔助縮放 -->
+      <div class="dressup-hint-bar">
+        <div class="hint-bulb-wrap">
+          <button class="mini-btn" id="btnToggleHint" title="操作提示">💡</button>
+          <span class="hint-popover hidden" id="hintPopover">單指長按拖曳・雙指張合縮放</span>
+        </div>
+        <div class="mini-zoom">
+          <button class="mini-btn" id="btnSizeDown">－</button>
+          <button class="mini-btn" id="btnSizeUp">＋</button>
+        </div>
+      </div>
+
+      <!-- 下方半透明浮動選單（可收合） -->
+      <div class="floating-dock" id="floatingDock">
+        <div class="dock-header">
+          <div class="dock-tabs">
+            <button class="dock-tab active" data-cat="accessory">👒 配件</button>
+            <button class="dock-tab" data-cat="bg">🖼️ 背景</button>
+            <button class="dock-tab" data-cat="sticker">✨ 貼紙</button>
+          </div>
+          <button class="dock-toggle-btn" id="btnToggleDock">▼</button>
+        </div>
+        <div class="dock-options" id="dockOptions"></div>
+      </div>
+    </section>
+
+    <!-- 頁面 3：合成小遊戲頁面 -->
+    <section class="page page-merge" id="pageMerge">
+      <div class="subpage-topbar">
+        <button class="pill-btn" id="btnBackFromMerge">← 回主畫面</button>
+      </div>
+
+      <div class="merge-container">
+        <div class="merge-stats">
+          <div class="stat-pill">⚡ <strong id="energyText">50/50</strong></div>
+          <div class="stat-pill">🪙 <strong id="coinsText">0</strong></div>
+          <div class="stat-pill">🔄 <strong id="mergeCountText">0</strong></div>
+        </div>
+        <div class="merge-goal-row">
+          <p class="merge-goal" id="mergeGoalText">再合成 5 次即可獲得 10 金幣！</p>
+          <button class="mini-btn" id="btnToggleMergeHint" title="遊玩方式">💡</button>
+        </div>
+        <div class="hint-popover hidden" id="mergeHintPopover">
+          點擊右下角生成元素（消耗 2 體力），拖曳兩個相同圖案即可合成下一階！每合成 5 次獲得 10 金幣，可至換裝區購買背景與裝飾。
+        </div>
+
+        <div class="merge-board" id="mergeBoard"></div>
+      </div>
+    </section>
+
+    <!-- 解鎖提示氣泡 -->
+    <div class="toast hidden" id="toastMsg"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
